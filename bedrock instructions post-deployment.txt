@@ -1,0 +1,14 @@
+Quick notes & best practices
+
+Model-specific input schemas: Different foundation models expect different JSON shapes (e.g., "input", "prompt", or full chat-message arrays). Check the model-specific inference parameters in the Bedrock docs for the model you plan to call. 
+AWS Documentation
++1
+
+Marketplace endpoints: create_marketplace_model_endpoint deploys the marketplace model to a SageMaker endpoint (you must accept the EULA and provide a SageMaker execution role and instance type). The boto3 API parameters are shown in the boto3 docs. 
+Boto3
+
+Invoke API: Use the bedrock-runtime client and invoke_model to run inference; the request body must be JSON bytes and you must set contentType='application/json'. The response body often returns JSON; the script attempts to parse it. 
+Boto3
++1
+
+Permissions: Ensure IAM role/user has required Bedrock & SageMaker permissions and that your account has access to the selected foundation models. Some models require explicit access/whitelisting.
